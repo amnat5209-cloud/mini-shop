@@ -1,18 +1,30 @@
 import React, { useState } from "react";
+import { useCart } from "../context/CartContext";
 import "./ProductCard.css";
 
 type ProductCardProps = {
+  id: string;
   name: string;
   description: string;
   price: number;
   image: string;
 };
 
-const ProductCard: React.FC<ProductCardProps> = ({ name, description, price, image }) => {
+const ProductCard: React.FC<ProductCardProps> = ({ id, name, description, price, image }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const { addItem } = useCart();
 
   const formatPrice = (price: number) => {
     return price.toLocaleString('th-TH');
+  };
+
+  const handleAddToCart = () => {
+    addItem({
+      id,
+      name,
+      price,
+      image,
+    });
   };
 
   return (
@@ -48,7 +60,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ name, description, price, ima
           </div>
           
           <div className="product-actions">
-            <button className="add-to-cart-btn">
+            <button 
+              className="add-to-cart-btn"
+              onClick={handleAddToCart}
+            >
               🛒 เพิ่มลงตะกร้า
             </button>
             <button className="wishlist-btn">

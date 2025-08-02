@@ -4,55 +4,61 @@ import "./Products.css";
 
 const products = [
   {
+    id: "sport-shoes-1",
     name: "รองเท้าผ้าใบสปอร์ต",
     description: "รองเท้าผ้าใบสไตล์สปอร์ต สวมใส่สบาย เหมาะสำหรับการออกกำลังกาย",
     price: 1200,
-    image: "https://via.placeholder.com/300x200?text=Sport+Shoes",
+    image: "/shoe-spoty.jpg",
     category: "รองเท้า",
     rating: 4.5,
     inStock: true
   },
   {
+    id: "t-shirt-1",
     name: "เสื้อยืดคอกลม",
     description: "เสื้อยืดคอกลม ผ้าฝ้าย 100% สวมใส่สบาย เหมาะสำหรับใส่ในชีวิตประจำวัน",
     price: 450,
-    image: "https://via.placeholder.com/300x200?text=T-Shirt",
+    image: "/circle-sgirt.jpg",
     category: "เสื้อผ้า",
     rating: 4.2,
     inStock: true
   },
   {
+    id: "baseball-cap-1",
     name: "หมวกเบสบอล",
     description: "หมวกเบสบอลสไตล์สปอร์ต ป้องกันแสงแดดได้ดี มีหลายสีให้เลือก",
     price: 300,
-    image: "https://via.placeholder.com/300x200?text=Baseball+Cap",
+    image: "/baseball-hat.jpg",
     category: "หมวก",
     rating: 4.0,
     inStock: false
   },
   {
+    id: "shoulder-bag-1",
     name: "กระเป๋าสะพาย",
     description: "กระเป๋าสะพายสไตล์แคชชวล เนื้อผ้าคุณภาพดี มีช่องเก็บของหลายช่อง",
     price: 800,
-    image: "https://via.placeholder.com/300x200?text=Shoulder+Bag",
+    image: "/bag.jpg",
     category: "กระเป๋า",
     rating: 4.3,
     inStock: true
   },
   {
+    id: "jeans-1",
     name: "กางเกงยีนส์",
     description: "กางเกงยีนส์สไตล์สตรีท เนื้อผ้ายีนส์คุณภาพดี มีหลายไซส์",
     price: 950,
-    image: "https://via.placeholder.com/300x200?text=Jeans",
+    image: "/Jean.jpg",
     category: "เสื้อผ้า",
     rating: 4.1,
     inStock: true
   },
   {
+    id: "slippers-1",
     name: "รองเท้าแตะ",
     description: "รองเท้าแตะสไตล์แคชชวล สวมใส่สบาย เหมาะสำหรับใส่ในบ้าน",
     price: 250,
-    image: "https://via.placeholder.com/300x200?text=Slippers",
+    image: "/shoes.jpg",
     category: "รองเท้า",
     rating: 3.8,
     inStock: true
@@ -186,6 +192,7 @@ export default function Products() {
               {filteredAndSortedProducts.map((product, index) => (
                 <ProductCard
                   key={index}
+                  id={product.id}
                   name={product.name}
                   description={product.description}
                   price={product.price}

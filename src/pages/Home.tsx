@@ -26,10 +26,30 @@ export default function Home() {
   ];
 
   const categories = [
-    { name: "เสื้อผ้า", icon: "👕", count: 150 },
-    { name: "รองเท้า", icon: "👟", count: 80 },
-    { name: "กระเป๋า", icon: "👜", count: 60 },
-    { name: "เครื่องสำอาง", icon: "💄", count: 120 }
+    { 
+      name: "เสื้อผ้า", 
+      icon: "👕", 
+      count: 150,
+      image: "/Jean.jpg"
+    },
+    { 
+      name: "รองเท้า", 
+      icon: "👟", 
+      count: 80,
+      image: "/shoes.jpg"
+    },
+    { 
+      name: "กระเป๋า", 
+      icon: "👜", 
+      count: 60,
+      image: "/bag.jpg"
+    },
+    { 
+      name: "หมวก", 
+      icon: "🧢", 
+      count: 45,
+      image: "/baseball-hat.jpg"
+    }
   ];
 
   return (
@@ -54,10 +74,11 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-image">
-          <div className="hero-placeholder">
-            <span className="hero-emoji">🛍️</span>
-            <p>ภาพประกอบ</p>
-          </div>
+          <img 
+            src="/shoe-spoty.jpg" 
+            alt="สินค้าคุณภาพดีจาก Mini Shop" 
+            className="hero-main-image"
+          />
         </div>
       </section>
 
@@ -87,6 +108,13 @@ export default function Home() {
         <div className="categories-grid">
           {categories.map((category, index) => (
             <Link key={index} to="/products" className="category-card">
+              <div className="category-image">
+                <img 
+                  src={category.image} 
+                  alt={category.name}
+                  className="category-img"
+                />
+              </div>
               <div className="category-icon">{category.icon}</div>
               <h3>{category.name}</h3>
               <p>{category.count} รายการ</p>

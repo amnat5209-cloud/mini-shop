@@ -1,8 +1,10 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 import "./MainLayout.css";
 
 export default function MainLayout() {
   const location = useLocation();
+  const { state } = useCart();
 
   return (
     <div className="layout">
@@ -31,10 +33,12 @@ export default function MainLayout() {
           </div>
 
           <div className="nav-actions">
-            <button className="cart-btn">
+            <Link to="/cart" className="cart-btn">
               <span className="cart-icon">🛒</span>
-              <span className="cart-count">0</span>
-            </button>
+              {state.itemCount > 0 && (
+                <span className="cart-count">{state.itemCount}</span>
+              )}
+            </Link>
           </div>
         </div>
       </nav>

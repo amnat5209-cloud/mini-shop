@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react";
+import "./ProductCard.css";
 
 type ProductCardProps = {
   name: string;
@@ -8,14 +9,61 @@ type ProductCardProps = {
 };
 
 const ProductCard: React.FC<ProductCardProps> = ({ name, description, price, image }) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  const formatPrice = (price: number) => {
+    return price.toLocaleString('th-TH');
+  };
+
   return (
-    <div style={{
-      border: "1px solid #ccc", borderRadius: "8px", padding: "1rem", width: "200px"
-    }}>
-      <img src={image} alt={name} style={{ width: "100%", height: "150px", objectFit: "cover" }} />
-      <h2>{name}</h2>
-      <p>{description}</p>
-      <p><strong>{price} บาท</strong></p>
+    <div 
+      className="product-card"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <div className="product-image-container">
+        <img 
+          src={image} 
+          alt={name} 
+          className="product-image"
+        />
+        <div className="product-overlay">
+          <button className="quick-view-btn">
+            👁️ ดูด่วน
+          </button>
+        </div>
+        <div className="product-badge">
+          <span className="badge-text">ใหม่</span>
+        </div>
+      </div>
+      
+      <div className="product-content">
+        <h3 className="product-name">{name}</h3>
+        <p className="product-description">{description}</p>
+        
+        <div className="product-footer">
+          <div className="product-price">
+            <span className="price-amount">{formatPrice(price)}</span>
+            <span className="price-currency">บาท</span>
+          </div>
+          
+          <div className="product-actions">
+            <button className="add-to-cart-btn">
+              🛒 เพิ่มลงตะกร้า
+            </button>
+            <button className="wishlist-btn">
+              ❤️
+            </button>
+          </div>
+        </div>
+        
+        <div className="product-rating">
+          <div className="stars">
+            ⭐⭐⭐⭐⭐
+          </div>
+          <span className="rating-text">(4.5)</span>
+        </div>
+      </div>
     </div>
   );
 };

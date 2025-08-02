@@ -125,6 +125,7 @@
   cursor: pointer;
   transition: all var(--transition-fast);
   font-weight: 600;
+  color: var(--gray-900);
 }
 
 .quantity-btn:hover:not(:disabled) {
